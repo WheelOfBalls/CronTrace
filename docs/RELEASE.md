@@ -1,4 +1,4 @@
-# Initial release checklist
+# Release checklist
 
 Publication and merge require explicit owner approval. No release workflow publishes automatically. The source package deliberately has `private: true` until that decision.
 
@@ -10,4 +10,4 @@ Publication and merge require explicit owner approval. No release workflow publi
 6. Only after publication approval, remove `private: true`, regenerate lock metadata, rerun verification and prepare the exact tarball. Review it before publishing. Do not expose real evidence or credentials.
 7. Merge/tag/release only with owner approval. Preserve schema-v1 fixtures; changing inference may require a version bump even when syntax is unchanged. Publish release notes describing known uncertainty and support expectations.
 
-No package, tag or GitHub Release is created by the implementation task. A PR and locally verified package are review artifacts, not an authorization to publish.
+The first source release is available on GitHub. The release record and verification results are in [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). [CronTrace v0.1.0](https://github.com/WheelOfBalls/CronTrace/releases/tag/v0.1.0)

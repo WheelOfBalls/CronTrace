@@ -1,6 +1,6 @@
 # Security
 
-CronTrace 0.1.0 is an initial release candidate. Security review and tests reduce known risks; they do not guarantee safety in every environment. Only the current development version is maintained before the first release.
+The [0.1.0 source release](https://github.com/WheelOfBalls/CronTrace/releases/tag/v0.1.0) and the current development branch are in scope for security reports.
 
 ## Permissions and credentials
 

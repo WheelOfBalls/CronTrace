@@ -2,7 +2,7 @@
 
 An evidence-first CLI for historical audits of scheduled GitHub Actions workflows. Collect read-only API records once, save them locally, and reproduce an audit offline.
 
-**Status: implemented initial release candidate, version 0.1.0; not published to npm.** The supported subset is deliberately small. Tests cover adversarial synthetic timelines and the installed CLI; external adoption and product demand remain unvalidated. See [implementation status](docs/IMPLEMENTATION_STATUS.md) for current verification and release blockers.
+**[Version 0.1.0 is available as source on GitHub.](https://github.com/WheelOfBalls/CronTrace/releases/tag/v0.1.0)** The installation steps below build the tagged release locally. Tests cover adversarial synthetic timelines and the installed CLI. External adoption and product demand remain unvalidated. See the [implementation status](docs/IMPLEMENTATION_STATUS.md) for verification results.
 
 CronTrace associates recorded runs with expected opportunities conservatively. It reports late associations, possible gaps, ambiguity, incomplete evidence and execution outcomes. **It cannot prove GitHub dropped an event.** Current APIs do not identify each run's original intended schedule instant or establish complete historical eligibility.
 
@@ -11,7 +11,7 @@ CronTrace associates recorded runs with expected opportunities conservatively. I
 Requires Node.js **24.x** and npm. Linux is the verified platform; other platforms are not yet certified.
 
 ```sh
-git clone https://github.com/WheelOfBalls/CronTrace.git
+git clone --branch v0.1.0 https://github.com/WheelOfBalls/CronTrace.git
 cd CronTrace
 npm ci
 npm run verify
