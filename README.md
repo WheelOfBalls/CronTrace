@@ -13,8 +13,6 @@ Requires Node.js **24.x** and npm. Linux is the verified platform; other platfor
 ```sh
 git clone https://github.com/WheelOfBalls/CronTrace.git
 cd CronTrace
-# Until the implementation PR is merged:
-git switch feat/crontrace-cli
 npm ci
 npm run verify
 npm pack
@@ -22,7 +20,7 @@ npm install --global ./crontrace-0.1.0.tgz
 crontrace --help
 ```
 
-If global installation is unavailable, use `node dist/bin.js` in place of `crontrace` after `npm run build`. No hosted service, database or account registration is required. Package publication and merge remain subject to owner review.
+If global installation is unavailable, use `node dist/bin.js` in place of `crontrace` after `npm run build`. No hosted service, database or account registration is required.
 
 ## Try a reproducible offline example
 

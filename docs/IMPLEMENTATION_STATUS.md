@@ -40,24 +40,18 @@ Named zones/DST, multiple cron entries, historical epochs and Enterprise hosts a
 
 The technical hypothesis survived **for conservative conditional analysis and reproducible evidence**, not exact missed-event detection. Product-market usefulness remains unproven. Scope expansion is optional and gated by actual need.
 
-## Pull request and remote verification
+## Merge and release handoff
 
-[PR #2](https://github.com/WheelOfBalls/CronTrace/pull/2) is open against main on `feat/crontrace-cli`; it is not merged. The planning commit remains in its ancestry. [GitHub CI run 44317959563](https://github.com/WheelOfBalls/CronTrace/actions/runs/44317959563) passed on implementation commit f809b0b: installation, full verification, runtime dependency audit and package dry-run. A subsequent documentation/package-file-list commit records these results and includes the linked guides in the tarball; its installed-package E2E suite also passed locally. Check the PR checks for the latest documentation commit's remote result.
+The owner approved PR #2 on December 2. GitHub merged the reviewed head `e83f1f2` into `main` at `1886581190afa27b75bbfb308e3e2ced1b727dc8`. Its [PR CI](https://github.com/WheelOfBalls/CronTrace/actions/runs/46972429181) passed. A clean install, full verification, full audit and package inspection on the merge commit passed on Linux. All 105 unit/integration tests and five installed-package tests passed. A separate installation of the release tarball reproduced the example report byte for byte.
 
-## Remaining actions and precise resume point
+The local release archive is `/workspace/crontrace-release/crontrace-0.1.0.tgz`. Its SHA-256 digest is `5f7c4d921973f0baddcd685fad8ab64acd6d41ea401022b27088c976a5bd78e6`. GitHub draft release ID `466909588` targets the merge commit and provides source-install instructions. The release asset host returned HTTP 401 during upload. The draft contains no uploaded assets. The npm registry returned 404 for the public package name and `npm whoami` reported `ENEEDAUTH`.
 
-Engineering implementation and release preparation are complete for the supported subset. No package, tag, service or GitHub Release was published. No background work continues after handoff.
-
-1. **Next action: owner review of PR #2**, including the dependency follow-up and evidence limitations. Inspect its latest CI checks before any merge.
-2. Run a fresh full dependency audit before release and follow [RELEASE.md](RELEASE.md). Merge and publication require explicit owner approval; `private: true` remains intentional.
-3. Optional next development is one authorized unfamiliar-developer incident walkthrough, then prioritize evidence-backed issues D09–D14. No outreach has been sent.
-
-Future sessions should start from the PR branch and this record, not reimplement completed milestones. The restored local checkout is `/workspace/CronTrace`. The previous temporary workspace was unavailable on December 2; its commits and written review record were recovered from GitHub. Current verification logs are outside the repository under `/workspace/crontrace-december-*`; earlier live evidence files were not recovered. Private access, additional platforms and market validation remain unverified rather than silently considered complete.
+**Resume release preparation** by inspecting the existing draft and its assets under [GitHub Releases](https://github.com/WheelOfBalls/CronTrace/releases). If binary distribution is desired, attach the reviewed archive and checksum using an account with access to the upload endpoint, then verify the remote digest. Public release publication is awaiting separate confirmation. Registry publication also needs an authenticated npm publisher and a reviewed publishable package. Source installation works from `main` today.
 
 ## December 2 maintenance follow-up
 
-Resumed from clean PR head a790f202804470dd93dbe819da4ff156a779f61d; PR #2 remains open/unmerged with no submitted reviews or comments at inspection. The upstream picomatch advisory was withdrawn as not a security issue. A new full audit found one critical advisory in development-only cross-spawn 7.0.6 via ESLint. Refreshed only that lockfile entry to 7.1.2 (within the parent's existing range) and changed CI from runtime-only to full dependency audit. Updated SECURITY.md, REVIEW.md and local draft D15; no runtime source or direct dependencies changed.
+Resumed from clean PR head a790f202804470dd93dbe819da4ff156a779f61d; PR #2 was open at the time of that inspection. The upstream picomatch advisory was withdrawn as not a security issue. A new full audit found one critical advisory in development-only cross-spawn 7.0.6 via ESLint. Refreshed only that lockfile entry to 7.1.2 (within the parent's existing range) and changed CI from runtime-only to full dependency audit. Updated SECURITY.md, REVIEW.md and local draft D15; no runtime source or direct dependencies changed.
 
 Fresh Linux verification on Node 24.22.3/npm 11.19.1 passed: 105 unit/integration tests, 5 installed-package E2E tests, strict types, lint and build; zero failures/skips. The full npm audit reports **zero known vulnerabilities**. A focused Linux spawn check preserves ordinary and metacharacter-containing arguments; no Windows exploit execution is claimed. The lockfile contains exactly one cross-spawn copy, 7.1.2, through ESLint. Logs are `/workspace/crontrace-december-fixed-verify.log` and `/workspace/crontrace-december-fixed-audit.json`.
 
-Precise resume action: check PR #2 for the dependency-maintenance commit and its full-audit CI result; if not yet pushed, commit the six reviewed files and push the existing feature branch. After successful CI, the next action is owner review. Merge/publication remain explicitly unapproved.
+Current release state and next steps are recorded in **Merge and release handoff** above.
