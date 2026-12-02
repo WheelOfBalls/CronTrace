@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## [0.1.0](https://github.com/WheelOfBalls/CronTrace/releases/tag/v0.1.0) — 2026-12-02
 
 - Read-only bounded GitHub.com workflow/run collection with projected, checksummed schema-v1 evidence.
 - Single UTC cron schedule enumeration and conservative offline opportunity/run reconciliation.
@@ -9,4 +9,4 @@
 - Adversarial unit/integration tests, installed-package E2E tests and independent review fixes.
 - Security, methodology, contributor and release documentation.
 
-This is an initial release candidate, not a production-maturity or adoption claim. Publication has not occurred. Named time zones, multiple schedule entries and reconstructed historical epochs are unsupported.
+GitHub distributes the tagged source for this release. Named time zones, multiple schedule entries and reconstructed historical epochs are unsupported.
