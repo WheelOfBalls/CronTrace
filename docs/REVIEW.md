@@ -27,7 +27,7 @@ Environment: Linux, Node 24.22.1, npm 11.9.0. Final `npm run verify` on 2026-11-
 - Production TypeScript build: passed.
 - Installed-tarball E2E: **5 passed, 0 failed, 0 skipped**. Covers executable/help/version, exact synthetic text, JSON replay under America/New_York and Asia/Tokyo, no-fetch offline behavior, exits, exclusive output, policy templates and EPIPE.
 - Source installation: `npm ci` succeeded; E2E packs and globally installs into a temporary prefix, with no publication.
-- Runtime dependency audit: zero vulnerabilities. Full development audit has the known unpatched picomatch advisory; see SECURITY.md. A passing runtime audit is not a full dependency-clean claim.
+- Runtime dependency audit: zero vulnerabilities. The November full audit reported picomatch; that advisory was subsequently withdrawn upstream. See the December follow-up below for current results.
 
 The synthetic three-opportunity example is reproducible and included in package files. The core adversarial suite contains an independently specified two-slot ambiguity oracle that rejects a deliberately broken nearest-slot algorithm. Tests are not generated from the production matcher.
 
@@ -46,3 +46,16 @@ Direct outbound Node requests initially failed with ECONNREFUSED in this proxy-d
 No full historical schedule/default-branch/disablement reconstruction, named-zone DST, multi-entry schedules, Enterprise hosts or cross-platform certification. Policy assertions can be wrong. Two traversals cannot prove retention completeness or an atomic API snapshot. Finite H cannot prove a scheduler miss. Dense components may be mostly unknown. Filesystem parent replacement races remain outside the trusted-directory model. Dependency risk and upstream semantics require ongoing review.
 
 CI uses read-only permissions and pinned action commits. [Remote run 44317959563](https://github.com/WheelOfBalls/CronTrace/actions/runs/44317959563) passed on implementation commit f809b0b, including installation, full verification, runtime audit and package dry-run. Subsequent documentation/package-list changes have passing local installed-package tests; inspect the latest checks on [PR #2](https://github.com/WheelOfBalls/CronTrace/pull/2) before merging. Publication and merge remain manual owner decisions. No external adoption or demand validation has occurred.
+
+
+## Dependency maintenance — 2026-12-02
+
+Rechecked clean checkout a790f202804470dd93dbe819da4ff156a779f61d after the workspace was restored from GitHub. Baseline verification still passed all 105 module/integration and 5 installed-package tests on Linux, Node 24.22.3/npm 11.19.1. No new product scope was added.
+
+The [picomatch advisory](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) was withdrawn upstream on November 18 as not a security issue. A new full npm audit instead identified [GHSA-ghv9-86vm-4v8m / CVE-2026-137199](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) in cross-spawn 7.0.6. Upstream identifies Windows batch-command arguments as the affected boundary, with fixes from 7.1.0. This repository's sole copy is development-only through ESLint 10.15.0 (`^7.0.6`); ESLint's config-inspection and environment-info paths invoke it. CronTrace runtime modules do not depend on it. No production exploit or Windows execution was established here.
+
+The minimal compatible change refreshes only the cross-spawn lockfile entry to 7.1.2. No direct dependencies, overrides or runtime source changed. A separate source review confirmed batch-file detection, line-break rejection and delayed-expansion controls in the installed replacement. `npm ls cross-spawn` confirms one resolved copy. A focused Linux control preserved ordinary and metacharacter-containing child arguments; this is compatibility evidence, not a Windows exploit reproduction.
+
+Lockfile SHA-256 before: `177c63f636df96fddbb748d8b536f78befe2c049788151c199fb087ac31c9a7a`; after: `581f48e87e72948a97d5a0a269b8cdd7c08d52c6632aa1a0badc7b3dabea2da9`. Assessment matched the committed baseline; the updated hash identifies the reviewed dependency change. The old version is absent, the replacement is outside the advisory's affected range, and a fresh full audit reports **zero known vulnerabilities**. No provider alert was dismissed or locally suppressed.
+
+Post-change `npm ci --ignore-scripts --no-audit` and `npm run verify` passed: **105 unit/integration tests, 5 installed-package E2E tests, zero failed/skipped**, types, lint and production build. CI now runs `npm audit` for all dependencies instead of runtime-only auditing. The checkout dependency finding is resolved; merging/releasing is still pending and Windows support remains unverified. Inspect the latest PR checks for remote verification of this follow-up.

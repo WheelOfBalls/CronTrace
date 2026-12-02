@@ -39,6 +39,6 @@ Evaluate whether users need per-partition query/status/stability records beyond 
 
 Using synthetic dense graphs, design a bounded text representation that preserves every uncertainty reason while avoiding repeated candidate URLs. Acceptance: reviewed output, accessibility/readability check and tests proving no conclusion changes. Keep machine-readable evidence reproducible; no dashboard.
 
-### D15 — Remove the unpatched lint-tooling advisory
+### D15 — Dependency advisory follow-up (resolved 2026-12-02)
 
-Track picomatch GHSA-fc5q-39xc-vjpf and supported typescript-eslint dependency updates. Acceptance: a compatible supported toolchain with the underlying advisory resolved, full verification passing and an updated dependency review record. Do not downgrade to unsupported tooling, suppress the finding, or claim runtime exposure where the dependency is development-only.
+The originally tracked picomatch advisory GHSA-fc5q-39xc-vjpf was withdrawn upstream as not a security issue. The December recheck found a new development-only cross-spawn advisory, GHSA-ghv9-86vm-4v8m; the lockfile was refreshed from 7.0.6 to fixed 7.1.2 without changing direct dependencies. Full audit coverage is now enforced in CI. No provider alert was manually dismissed; no unsupported toolchain downgrade was needed. Ongoing dependency monitoring remains normal maintenance.
